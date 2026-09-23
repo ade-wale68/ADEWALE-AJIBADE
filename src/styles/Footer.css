@@ -1,66 +1,50 @@
 .footer {
-    min-height: 20vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #1a1a1a, #333);
-    color: #fff;
-    text-align: center;
-    padding: 1rem 2rem;
-    font-family: 'Libre Franklin', sans-serif;
-    font-size: 0.95rem;
+  padding: 2rem 1rem 3rem;
+  background: linear-gradient(180deg, #0f172a 0%, #101c19 100%);
+  color: #e2e8f0;
 }
 
 .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
 }
 
 .footer-content p {
-    margin: 0;
-    color: #ccc;
-    font-size: 1rem;
+  margin: 0;
+  color: rgba(226, 232, 240, 0.8);
 }
 
 .social-links {
-    display: flex;
-    gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
 }
 
 .social-links a {
-    color: #f0db4f;
-    text-decoration: none;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #f5d470;
+  transition: all 0.25s ease;
 }
 
 .social-links a:hover {
-    color: #fff;
-    transform: scale(1.2);
+  transform: translateY(-2px);
+  background: rgba(245, 212, 112, 0.12);
+  color: #fff;
 }
 
 .social-icon {
-    font-size: 1.6rem;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .footer {
-        font-size: 0.9rem;
-        padding: 1rem;
-    }
-
-    .social-links a {
-        font-size: 1.4rem;
-    }
-
-    .social-icon {
-        font-size: 1.5rem;
-    }
+  font-size: 1.1rem;
 }

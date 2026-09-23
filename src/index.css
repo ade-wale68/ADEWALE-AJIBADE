@@ -1,112 +1,84 @@
-/* --------------------
-   GLOBAL STYLES
--------------------- */
+:root {
+  --bg: #f5f7f3;
+  --bg-2: #edf3eb;
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-strong: #ffffff;
+  --panel: #0f172a;
+  --panel-soft: #1b2b25;
+  --text: #122018;
+  --muted: #576b5d;
+  --accent: #4aa86d;
+  --accent-strong: #2a7a52;
+  --accent-soft: #dff6e8;
+  --gold: #f0c75e;
+  --gold-strong: #dba93f;
+  --shadow: rgba(18, 32, 24, 0.12);
+  --line: rgba(18, 32, 24, 0.08);
+  --white: #ffffff;
+}
 
-/* Reset default margins/paddings */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Body & Typography */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Libre Franklin', sans-serif;
-  background-color: #e02c59; /* Hero green background */
-  color: #fff;
-  scroll-behavior: smooth; /* smooth scroll for anchor links */
+  background: linear-gradient(180deg, var(--bg) 0%, #f3f6f2 100%);
+  color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
-}
-/* Light mode (default) */
-body {
-  background-color: #ffffff;
-  color: #000000;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* Dark mode */
 body.dark-mode {
-  background-color: #121212;
-  color: #f0f0f0;
+  background: linear-gradient(180deg, #07110d 0%, #0f172a 100%);
+  color: #edf3f4;
 }
 
-/* Optional: style the button */
-#theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  padding: 10px 15px;
-  cursor: pointer;
-}
-
-
-/* Links */
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-
-a:hover {
-  color: #3ba74f;
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  margin: 0;
-  font-weight: 600;
-  color: #fff;
-}
-
-/* Paragraphs */
-p {
-  margin: 0 0 1rem 0;
-  color: #ddd;
-}
-
-/* Buttons */
-button {
-  cursor: pointer;
-  border: none;
-  outline: none;
-  transition: all 0.3s ease;
-  font-family: inherit;
-}
-
-/* Images */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-/* Section spacing */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
 section {
-  padding: 4rem 2rem;
   position: relative;
+  padding: 5rem 1.5rem;
 }
 
-/* Smooth scroll for anchor links */
-html {
-  scroll-behavior: smooth;
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
 }
 
-/* Utility classes */
-.text-center {
-  text-align: center;
+p {
+  line-height: 1.7;
 }
 
-.flex {
-  display: flex;
-}
-
+.text-center { text-align: center; }
+.flex { display: flex; }
 .flex-center {
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }

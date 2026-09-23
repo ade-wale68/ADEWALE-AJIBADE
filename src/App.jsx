@@ -8,6 +8,7 @@ import TechStack from './components/TechStack';
 import AboutSection from './components/AboutSection';
 import './index.css';
 import Portfolio from './components/Portfolio';
+import ContactPage from './components/Contact';
 
 function App() {
   const [count, setCount] = useState(0);
@@ -28,7 +29,7 @@ function App() {
       <AboutSection />
       <TechStack />
       <Portfolio />
-      {/* <ContactPage /> */}
+      <ContactPage />
       <Footer />
 
       {/* Scroll Indicator */}

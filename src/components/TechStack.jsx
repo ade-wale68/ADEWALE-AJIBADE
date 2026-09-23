@@ -25,7 +25,7 @@ const TechStack = () => {
                     Here are the technologies I use to build amazing web applications. Each tool plays a vital role in creating seamless, efficient, and visually appealing projects.
                 </p>
             </div>
-<div class="fancy-hr"><span>✦✦✦✦✦✦✦✦✦✦✦</span></div>
+<div className="fancy-hr"><span>✦✦✦✦✦✦✦✦✦✦✦</span></div>
 
             <div className="tech-grid">
                 {technologies.map((tech, index) => (

@@ -8,11 +8,9 @@ import heroImage from "/assets/overhead shot of use.png";
 gsap.registerPlugin(ScrollTrigger);
 
 const HeroSection = () => {
-  const [fullText, setFullText] = useState("Hi, I'm Amine");
-  const [subText, setSubText] = useState("Web Enthusiast");
-  const [description, setDescription] = useState(
-    "I create beautiful, functional, and user-centered digital experiences. With 2+ years of experience in web development, I bring ideas to life through clean code and thoughtful design."
-  );
+  const fullText = "Hi, I'm Daniel Adewale";
+  const subText = "Web Enthusiast";
+  const description = "I create beautiful, functional, and user-centered digital experiences. With 2+ years of experience in web development, I bring ideas to life through clean code and thoughtful design.";
   const [displayedText, setDisplayedText] = useState("");
 
   const heroRef = useRef(null);
