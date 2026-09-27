@@ -235,8 +235,16 @@
     gap: 1.3rem;
   }
 
+  .hero-content {
+    width: 100%;
+  }
+
   .typing-line {
-    font-size: clamp(2.2rem, 10vw, 3rem);
+    width: 100%;
+    font-size: clamp(1.9rem, 9vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
   }
 
   .hero-content h2 {
@@ -274,7 +282,7 @@
   .social-links1 a {
     font-size: 1.8rem;
   }
-}
+
 
 /* Adjustments for iPhone 12 Mini (375px width) */
 @media (max-width: 375px) {
