@@ -19,14 +19,14 @@ const HeroSection = () => {
 
   // Typing Animation
   useEffect(() => {
-    let index = 0; // Start at 0
+    let index = 0;
     const speed = 80;
 
     const interval = setInterval(() => {
-      if (index < fullText.length) {
-        setDisplayedText((prev) => prev + fullText[index]);
-        index++;
-      } else {
+      index += 1;
+      setDisplayedText(fullText.slice(0, index));
+
+      if (index >= fullText.length) {
         clearInterval(interval);
       }
     }, speed);

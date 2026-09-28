@@ -49,6 +49,8 @@ const Header = () => {
         <span className="bar"></span>
       </button>
 
+      <a className="header-name" href="#hero">ADEWALE DANIEL .A.</a>
+
       {/* Navigation */}
       <nav className={`nav ${menuOpen ? "open" : ""}`}>
         {([

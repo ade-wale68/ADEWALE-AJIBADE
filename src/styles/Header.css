@@ -29,6 +29,15 @@
   transition: all 0.3s ease;
 }
 
+.header-name {
+  display: none;
+  color: #122018;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
 .nav-link {
   display: inline-flex;
   align-items: center;
@@ -101,6 +110,15 @@
     width: min(92vw, 520px);
     padding: 12px 16px 12px 18px;
     border-radius: 22px;
+  }
+
+  .header-name {
+    display: block;
+    min-height: 42px;
+    padding: 0 58px 0 4px;
+    line-height: 42px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .hamburger {
