@@ -1,4 +1,5 @@
-import { FiArrowDownRight, FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
+import { useEffect, useState } from 'react';
+import { FiPause, FiPlay, FiArrowDownRight, FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
 import { FaDiscord, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import Portfolio from './components/Portfolio';
 
@@ -12,7 +13,49 @@ const profiles = [
 
 const stack = ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Git', 'Vite', 'Tailwind CSS', 'Webpack', 'Bootstrap'];
 
+const nameLines = ['ADEWALE', 'AJIBADE.'];
+const nameLength = nameLines.join('').length;
+
+function TypewriterName({ paused }) {
+  const [count, setCount] = useState(nameLength);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    function restart() {
+      clearTimeout(timer);
+      if (paused || motion.matches) {
+        setCount(nameLength);
+        return;
+      }
+      let visible = 0;
+      function type() {
+        setCount(visible);
+        const delay = visible === nameLength ? 4200 : visible === nameLines[0].length ? 280 : 120;
+        visible = (visible + 1) % (nameLength + 1);
+        timer = setTimeout(type, delay);
+      }
+      type();
+    }
+    restart();
+    motion.addEventListener('change', restart);
+    return () => {
+      clearTimeout(timer);
+      motion.removeEventListener('change', restart);
+    };
+  }, [paused]);
+
+  return <h1 aria-label="ADEWALE AJIBADE">{nameLines.map((line, index) => {
+    const offset = index === 0 ? 0 : nameLines[0].length;
+    const shown = Math.max(0, Math.min(line.length, count - offset));
+    const Tag = index === 0 ? 'span' : 'em';
+    return <span key={line} className="name-line" aria-hidden="true"><Tag>
+      <span className={count >= offset && count <= offset + line.length && (index === 0 || shown > 0) ? 'typing cursor' : 'typing'}>{line.slice(0, shown).replace('.', '')}{shown === line.length && index === 1 && <span>.</span>}</span><span className="untyped">{line.slice(shown)}</span>
+    </Tag></span>;
+  })}</h1>;
+}
+
 export default function App() {
+  const [paused, setPaused] = useState(false);
   return (
     <div className="shell">
       <a className="skip" href="#portfolio">Skip to work</a>
@@ -21,13 +64,10 @@ export default function App() {
         <nav aria-label="Main navigation"><a href="#portfolio">Work</a><a href="#about">About</a><a className="nav-contact" href="#contact">Contact <FiArrowUpRight /></a></nav>
       </header>
       <main>
-        <section id="hero" className="hero">
+        <section id="hero" className="hero" data-paused={paused}>
           <div className="intro">
             <p className="meta"><span className="line" />Full Stack Web Developer</p>
-            <h1 aria-label="ADEWALE AJIBADE">
-              <span className="name-line" aria-hidden="true"><span>ADEWALE</span></span>
-              <span className="name-line" aria-hidden="true"><em>AJIBADE<span>.</span></em></span>
-            </h1>
+            <TypewriterName paused={paused} />
             <p className="lede">I build web apps from front to back in Lagos, Nigeria. My work spans dashboards, product sites, and interactive interfaces.</p>
             <a className="action" href="#portfolio">Explore my work <FiArrowDownRight /></a>
             <nav className="social-links" aria-label="Social profiles">
@@ -42,7 +82,7 @@ export default function App() {
               ))}
             </nav>
           </div>
-          <figure><div className="portrait"><img src="/assets/overhead shot of use.png" alt="ADEWALE AJIBADE wearing sunglasses" fetchPriority="high" /></div><figcaption><span>ADEWALE AJIBADE</span><span>Lagos, NG</span></figcaption></figure>
+          <figure><div className="portrait"><img src="/assets/overhead shot of use.png" alt="ADEWALE AJIBADE wearing sunglasses" fetchPriority="high" /></div><figcaption><span>ADEWALE AJIBADE</span><span>Lagos, NG</span><button className="motion-toggle" type="button" aria-label={paused ? 'Play hero animations' : 'Pause hero animations'} onClick={() => setPaused(!paused)}>{paused ? <FiPlay /> : <FiPause />}</button></figcaption></figure>
         </section>
         <Portfolio />
         <section id="about" className="about">
