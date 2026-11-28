@@ -88,7 +88,7 @@ dialog article > div > p:last-child { line-height: 1.55; color: var(--muted); }
   header { min-height: 66px; }
   .brand { font-size: 0; gap: 0; }
   .hero { grid-template-columns: 1fr; gap: 32px; }
-  h1 { font-size: clamp(76px,16vw,108px); }
+  h1 { font-size: clamp(48px,14vw,98px); }
   .hero figure { width: min(92%,430px); justify-self: center; }
   .portrait { aspect-ratio: 1.25; }
   .grid, .about { grid-template-columns: 1fr; gap: 26px; }
