@@ -1,8 +1,15 @@
 import { FiArrowDownRight, FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
+import { FaDiscord, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import Portfolio from './components/Portfolio';
 
 const github = 'https://github.com/ade-wale68';
 const linkedin = 'https://www.linkedin.com/in/adebayo-ajibade-702052248';
+const profiles = [
+  { name: 'LinkedIn', href: linkedin, Icon: FaLinkedin },
+  { name: 'Discord', href: '', Icon: FaDiscord },
+  { name: 'X', href: 'https://x.com/ajweb3_', Icon: FaXTwitter },
+];
+
 const stack = ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Git', 'Vite', 'Tailwind CSS', 'Webpack', 'Bootstrap'];
 
 export default function App() {
@@ -20,6 +27,17 @@ export default function App() {
             <h1>ADEWALE<br/><em>AJIBADE<span>.</span></em></h1>
             <p className="lede">I build web apps from front to back in Lagos, Nigeria. My work spans dashboards, product sites, and interactive interfaces.</p>
             <a className="action" href="#portfolio">Explore my work <FiArrowDownRight /></a>
+            <nav className="social-links" aria-label="Social profiles">
+              {profiles.map(({ name, href, Icon }) => href ? (
+                <a key={name} href={href} aria-label={name} title={name}>
+                  <Icon aria-hidden="true" focusable="false" />
+                </a>
+              ) : (
+                <span key={name} role="img" aria-label={name + ' (unavailable)'} title={name + ' (unavailable)'}>
+                  <Icon aria-hidden="true" />
+                </span>
+              ))}
+            </nav>
           </div>
           <figure><div className="portrait"><img src="/assets/overhead shot of use.png" alt="ADEWALE AJIBADE wearing sunglasses" fetchPriority="high" /></div><figcaption><span>ADEWALE AJIBADE</span><span>Lagos, NG</span></figcaption></figure>
         </section>

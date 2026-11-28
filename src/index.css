@@ -100,3 +100,10 @@ dialog article > div > p:last-child { line-height: 1.55; color: var(--muted); }
   html { scroll-behavior: auto; }
   .thumb img { transition: none; }
 }
+
+.social-links { display: flex; gap: 8px; margin-top: 12px; }
+.social-links a, .social-links span { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 50%; }
+.social-links a:hover { border-color: var(--accent); }
+.social-links svg { width: 19px; height: 19px; }
+
+.social-links span { color: var(--muted); opacity: .6; }
