@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FiPause, FiPlay, FiArrowDownRight, FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
+import { SiGmail } from 'react-icons/si';
+import { FiMoon, FiSun, FiPause, FiPlay, FiArrowDownRight, FiArrowUpRight, FiArrowUp } from 'react-icons/fi';
 import { FaDiscord, FaLinkedin, FaXTwitter } from 'react-icons/fa6';
 import Portfolio from './components/Portfolio';
 
@@ -8,6 +9,7 @@ const linkedin = 'https://www.linkedin.com/in/adebayo-ajibade-702052248';
 const profiles = [
   { name: 'LinkedIn', href: linkedin, Icon: FaLinkedin },
   { name: 'Discord', href: '', Icon: FaDiscord },
+  { name: 'Gmail', href: '', Icon: SiGmail },
   { name: 'X', href: 'https://x.com/ajweb3_', Icon: FaXTwitter },
 ];
 
@@ -55,13 +57,26 @@ function TypewriterName({ paused }) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]').content = next === 'light' ? '#faf7ef' : '#151512';
+    setTheme(next);
+    try { localStorage.setItem('portfolio-theme', next); } catch { /* Storage can be disabled. */ }
+  }
+
   const [paused, setPaused] = useState(false);
   return (
     <div className="shell">
       <a className="skip" href="#portfolio">Skip to work</a>
       <header>
         <a className="brand" href="#hero" aria-label="ADEWALE AJIBADE home"><b>AA<span>.</span></b> ADEWALE AJIBADE</a>
-        <nav aria-label="Main navigation"><a href="#portfolio">Work</a><a href="#about">About</a><a className="nav-contact" href="#contact">Contact <FiArrowUpRight /></a></nav>
+        <nav aria-label="Main navigation"><a href="#portfolio">Work</a><a href="#about">About</a><a className="nav-contact" href="#contact">Contact <FiArrowUpRight /></a>
+          <button className="theme-toggle" type="button" aria-label="Light mode" aria-pressed={theme === 'light'} title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+            {theme === 'dark' ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+          </button>
+        </nav>
       </header>
       <main>
         <section id="hero" className="hero" data-paused={paused}>

@@ -5,6 +5,14 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#151512" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#faf7ef';
+        }
+      } catch { /* Keep the default theme when storage is unavailable. */ }
+    </script>
     <meta name="description" content="Selected web development and interface design projects by ADEWALE AJIBADE, a Full Stack Web Developer in Lagos, Nigeria." />
     <title>ADEWALE AJIBADE — Full Stack Web Developer</title>
   </head>

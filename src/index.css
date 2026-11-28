@@ -159,3 +159,21 @@ h1 .typing { color: inherit; position: relative; }
   .hero[data-paused="true"] .portrait img, .hero[data-paused="true"] .line { animation-play-state: paused; }
   .hero[data-paused="true"] .cursor::after { display: none; }
 }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #faf7ef;
+  --paper: #211f1c;
+  --muted: #58534c;
+  --rule: #bdb6ab;
+  --accent: #a34112;
+}
+[data-theme="light"] .hero figure { background: #f0ece1; border-color: var(--rule); }
+[data-theme="light"] .contact .action:hover { background: #e8dccb; }
+.theme-toggle { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; }
+.theme-toggle svg { width: 19px; height: 19px; }
+.theme-toggle:hover { color: var(--accent); border-color: currentColor; }
+@media(max-width: 380px) {
+  header nav { gap: 9px; }
+  .nav-contact { padding: 8px 10px; }
+}
