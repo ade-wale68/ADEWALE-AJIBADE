@@ -24,7 +24,10 @@ export default function App() {
         <section id="hero" className="hero">
           <div className="intro">
             <p className="meta"><span className="line" />Full Stack Web Developer</p>
-            <h1>ADEWALE<br/><em>AJIBADE<span>.</span></em></h1>
+            <h1 aria-label="ADEWALE AJIBADE">
+              <span className="name-line" aria-hidden="true"><span>ADEWALE</span></span>
+              <span className="name-line" aria-hidden="true"><em>AJIBADE<span>.</span></em></span>
+            </h1>
             <p className="lede">I build web apps from front to back in Lagos, Nigeria. My work spans dashboards, product sites, and interactive interfaces.</p>
             <a className="action" href="#portfolio">Explore my work <FiArrowDownRight /></a>
             <nav className="social-links" aria-label="Social profiles">
